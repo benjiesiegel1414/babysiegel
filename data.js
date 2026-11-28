@@ -2,7 +2,7 @@
    Sizes are typical averages (crown to rump through week 19, head to heel from week 20).
    Every baby grows at her own pace. */
 window.BABY = {
-  due: "2027-06-14",
+  due: "2027-06-18",
   weeks: {
     4:  { fruit: "poppy seed", emoji: "🌱", len: "0.04 in", wt: "tiny!", head: "She's settling in", facts: ["She just snuggled into the lining of the uterus, her very first home.", "The placenta and amniotic sac are starting to form around her."] },
     5:  { fruit: "apple seed", emoji: "🍏", len: "0.08 in", wt: "tiny!", head: "Her heart is forming", facts: ["Her heart is starting to take shape this week.", "The neural tube, which becomes her brain and spinal cord, is forming."] },
