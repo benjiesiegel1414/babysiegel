@@ -153,6 +153,19 @@ footer .hrt{color:var(--pink2)}
 .walk .cap{text-align:center;font-family:'Fredoka',sans-serif;font-weight:500;color:var(--soft);font-size:14px;margin-top:4px}
 .walk .cap b{color:var(--rose)}
 @media (prefers-reduced-motion:reduce){.leg,.bob,.cloud,.hpop{animation:none}}
+
+/* organs + mom's body */
+.org li .dot{background:#fff0f5;font-size:15px}
+.org li b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--rose);font-size:14.5px;line-height:1.3}
+.org li span.t{font-weight:600}
+.body{background:linear-gradient(135deg,#fff 0%,#fff2ea 100%)}
+.body .lbl{color:#e0794f}
+.body li .dot{background:#ffeadf}
+.body li b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#c95f37;font-size:14.5px;line-height:1.3}
+.today-feel{margin-top:10px;background:#fff;border:2px dashed #ffc9b0;border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.5}
+.today-feel small{display:block;font-family:'Fredoka',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#e0794f;margin-bottom:2px}
+.calldoc{margin-top:12px;font-size:12.5px;color:var(--soft);font-weight:700;line-height:1.5;background:#fff8f6;border-radius:12px;padding:10px 12px}
+.subhead{font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:14px 0 2px}
 @media(min-width:600px){.pair{grid-template-columns:1fr 1fr;gap:16px}.pair .card{margin-top:16px}}
 </style>
 </head>
@@ -293,6 +306,20 @@ footer .hrt{color:var(--pink2)}
     <ul class="list" id="weekFacts"></ul>
   </section>
 
+  <section class="card" aria-label="What's developing this week">
+    <div class="lbl">🫀 What's developing this week</div>
+    <h2 id="orgHead"></h2>
+    <ul class="list org" id="orgList"></ul>
+  </section>
+
+  <section class="card body" aria-label="How Mom might be feeling">
+    <div class="lbl">🤰 How Mom might be feeling</div>
+    <h2 id="bodyHead"></h2>
+    <div class="today-feel"><small>Today you might notice</small><span id="bodyToday"></span></div>
+    <ul class="list" id="bodyList"></ul>
+    <div class="calldoc" id="callDoc"></div>
+  </section>
+
   <div class="pair">
     <section class="card mom" aria-label="For Mom">
       <div class="lbl">💗 A little note for Mom</div>
@@ -395,6 +422,15 @@ footer .hrt{color:var(--pink2)}
   $('weekHead').textContent = 'Week ' + showWk + ': ' + w.head;
   $('weekFacts').innerHTML = w.facts.map(function(f){ return '<li><span class="dot">💗</span><span>' + f + '</span></li>'; }).join('');
 
+  // organs + how mom might feel
+  function orgLi(o){ return '<li><span class="dot">' + o[0] + '</span><span class="t"><b>' + o[1] + '</b>' + o[2] + '</span></li>'; }
+  $('orgHead').textContent = 'Week ' + showWk + ': inside her little body';
+  $('orgList').innerHTML = (B.organs[showWk] || []).map(orgLi).join('');
+  var bd = B.body[showWk] || [];
+  $('bodyHead').textContent = 'Week ' + showWk + ': common for many moms';
+  if (bd.length) { var tf = pick(bd, 11); $('bodyToday').innerHTML = tf[0] + ' <b>' + tf[1] + ':</b> ' + tf[2]; }
+  $('bodyList').innerHTML = bd.map(orgLi).join('');
+  $('callDoc').textContent = '💗 Every pregnancy is different. ' + B.callDoc;
   // week browser
   var chips = $('chips'), sel = showWk;
   for (var i = 4; i <= 40; i++) {
@@ -412,7 +448,8 @@ footer .hrt{color:var(--pink2)}
     var wkDate = addDays(start, n*7);
     $('pTitle').textContent = 'Week ' + n + ': ' + x.fruit;
     $('pMeta').textContent = x.len + ' · ' + x.wt + ' · ' + (n < showWk ? 'started ' : n === showWk ? 'this week, started ' : 'starts ') + fmt(wkDate, { month:'short', day:'numeric' });
-    $('pFacts').innerHTML = '<li><span class="dot">⭐</span><span><b>' + x.head + '</b></span></li>' + x.facts.map(function(f){ return '<li><span class="dot">💗</span><span>' + f + '</span></li>'; }).join('');
+    $('pFacts').innerHTML = '<li><span class="dot">⭐</span><span><b>' + x.head + '</b></span></li>' + x.facts.map(function(f){ return '<li><span class="dot">💗</span><span>' + f + '</span></li>'; }).join('')
+    $('pFacts').innerHTML += '<li class="subhead" style="border:0;padding-bottom:0">Developing</li>' + (B.organs[n] || []).map(orgLi).join('') + '<li class="subhead" style="border:0;padding-bottom:0">How Mom might feel</li>' + (B.body[n] || []).map(orgLi).join('');
   }
   show(showWk, false);
   setTimeout(function(){ var c = chips.querySelector('.chip.now'); if (c) chips.scrollLeft = c.offsetLeft - chips.clientWidth/2 + c.clientWidth/2; }, 60);

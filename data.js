@@ -101,3 +101,74 @@ window.BABY = {
     "Ask big sister what she wants to teach her little sister first."
   ]
 };
+
+/* What's developing: organ-by-organ, week by week (approximate timing) */
+window.BABY.organs = {
+  4:  [["❤️","Heart","Cells that will become her heart and blood vessels are getting organized."],["🧠","Brain","The neural plate, the very start of her brain and spinal cord, is forming."],["🌸","Placenta","The placenta is starting to grow so it can feed her and bring her oxygen."]],
+  5:  [["❤️","Heart","A tiny heart tube forms and starts to beat by the end of this week."],["🧠","Brain & spine","The neural tube is folding closed to become her brain and spinal cord."],["🧬","Liver & pancreas","Little buds that will become her liver and pancreas appear."]],
+  6:  [["❤️","Heart","Her heart is beating about 100 to 160 times a minute."],["🧠","Brain","Her brain is dividing into its main regions."],["👀","Eyes & ears","Tiny dips form where her eyes and ears will be."]],
+  7:  [["🧠","Brain","The two halves of her brain are starting to form."],["🧬","Liver","Her liver is making red blood cells until her bone marrow can take over."],["🫘","Kidneys","Her permanent kidneys begin to form."]],
+  8:  [["❤️","Heart","Her heart is dividing into separate chambers."],["🫁","Lungs","Breathing tubes are branching inside her little lungs."],["🍼","Tummy","Her intestines are growing so fast they bulge into the umbilical cord for a while."]],
+  9:  [["❤️","Heart","Her heart now has four chambers, and the valves are forming."],["🌸","Ovaries","Her ovaries are beginning to develop."],["💪","Muscles","Tiny muscles are forming so she can start to move."]],
+  10: [["🦴","Bones","Her bones are starting to harden."],["🦷","Teeth","Tooth buds are forming under her gums."],["🧠","Brain","Her brain is growing fast, making about 250,000 new nerve cells a minute."]],
+  11: [["🧬","Liver","Her liver is busy making red blood cells."],["🫁","Diaphragm","The diaphragm, the muscle she'll use to breathe, is forming."],["🦴","Skull","The bones of her skull are starting to form."]],
+  12: [["🫘","Kidneys","Her kidneys start making urine."],["🍼","Tummy","Her intestines move back into her belly where they belong."],["🧠","Pituitary","Her pituitary gland is starting to make hormones."]],
+  13: [["🎤","Vocal cords","Her vocal cords are forming."],["🍼","Pancreas","Her pancreas is starting to make insulin."],["🦴","Bones","Bones in her arms and legs are getting harder."]],
+  14: [["🧬","Liver","Her liver starts making bile, which helps digest food someday."],["🩸","Spleen","Her spleen is helping make red blood cells."],["🦋","Thyroid","Her thyroid gland is starting to work."]],
+  15: [["🫁","Lungs","Air passages in her lungs keep branching."],["👅","Taste","Taste buds are forming on her tongue."],["🦴","Bones","Her skeleton keeps hardening, which would show up on an x-ray now."]],
+  16: [["❤️","Heart","Her heart pumps about 25 quarts of blood a day."],["👀","Eyes","Her eyes can make small movements."],["💪","Nerves & muscles","Her nerves and muscles are learning to work together."]],
+  17: [["🦴","Skeleton","Her skeleton is changing from soft cartilage to bone."],["💧","Sweat glands","Sweat glands are developing in her skin."],["🍼","Fat","She's starting to store a little fat to keep warm later."]],
+  18: [["👂","Ears","The tiny bones in her ears are in place."],["🧠","Nerves","A protective coating called myelin starts wrapping her nerves."],["🌸","Uterus","Her uterus and fallopian tubes are formed."]],
+  19: [["🧠","Senses","The parts of her brain for smell, taste, hearing, sight and touch are developing."],["✋","Skin","A creamy coating called vernix protects her skin."],["🫘","Kidneys","Her kidneys keep making urine."]],
+  20: [["🍼","Tummy","Her digestive system makes meconium, her very first poop."],["👄","Swallowing","She swallows amniotic fluid, practice for her tummy."],["✋","Skin","Her skin is forming its layers."]],
+  21: [["🩸","Bone marrow","Her bone marrow starts making blood cells."],["🍼","Tummy","She can absorb a little sugar from the fluid she swallows."],["💪","Muscles","Her movements are getting stronger and more coordinated."]],
+  22: [["👀","Eyes","Her eyes are formed, but the color in her irises isn't in yet."],["🧠","Brain","Her brain is growing rapidly."],["✋","Touch","Her sense of touch is developing."]],
+  23: [["🫁","Lungs","Blood vessels in her lungs are developing."],["👂","Balance","Her inner ear, which helps with balance, is maturing."],["✋","Skin","Her skin is still thin and a little see-through."]],
+  24: [["🫁","Lungs","Her lungs start making surfactant, which will help her breathe."],["👅","Taste","Her taste buds are working."],["🧠","Brain","Her brain is growing quickly."]],
+  25: [["👃","Nose","Her nostrils begin to open."],["🦴","Spine","Her spine is getting stronger."],["🫁","Lungs","Blood vessels keep developing in her lungs."]],
+  26: [["🫁","Lungs","Tiny air sacs called alveoli begin to form."],["👀","Eyes","Her eyes are getting ready to open."],["🧠","Brain","Her brain shows activity in response to sound and touch."]],
+  27: [["🧠","Brain","Her brain tissue is growing fast."],["🫁","Lungs","Her lungs keep maturing."],["🛡️","Immune system","Her immune system is developing."]],
+  28: [["🧠","Brain","Her brain is adding grooves and folds."],["👀","Eyes","Her eyes can partly open, and her eyelashes are in."],["🍼","Fat","She's adding fat under her skin."]],
+  29: [["💪","Muscles","Her muscles are maturing."],["🫁","Lungs","Her lungs are maturing too."],["🧠","Brain","Her head is growing to make room for her brain."]],
+  30: [["🩸","Bone marrow","Her bone marrow is now in charge of making red blood cells."],["🧠","Brain","Grooves on her brain's surface are deepening."],["✋","Skin","Her lanugo fuzz starts to shed."]],
+  31: [["🧠","Brain","Brain connections are forming fast."],["❤️","Organs","Most of her organs are well developed. Her lungs and brain keep maturing."],["👀","Senses","All five senses are working."]],
+  32: [["🫁","Lungs","She's practicing breathing."],["✋","Skin","Her skin is getting less see-through."],["🦶","Toenails","Her toenails are in."]],
+  33: [["🦴","Skull","Her skull bones stay soft and unfused so they can shift for birth."],["🛡️","Immunity","She's getting antibodies from Mom to protect her after birth."],["🦴","Bones","The rest of her bones are hardening."]],
+  34: [["🧠","Nervous system","Her central nervous system is maturing."],["🫁","Lungs","Her lungs are maturing."],["💅","Fingernails","Her fingernails reach her fingertips."]],
+  35: [["🫘","Kidneys","Her kidneys are fully developed."],["🧬","Liver","Her liver can process some waste."],["🍼","Fat","She's gaining weight quickly."]],
+  36: [["🍼","Tummy","Her digestive system is ready, but won't be used until after birth."],["🦷","Gums","Her gums are getting firm."],["🫁","Lungs","Her lungs are almost mature."]],
+  37: [["🫁","Lungs","Her lungs are making more surfactant to get ready for her first breath."],["🧠","Brain","Her brain is still developing quickly."],["✊","Reflexes","She's practicing grasping and sucking."]],
+  38: [["❤️","Organs","Her organs are ready to work on their own."],["🍼","Tummy","Meconium is building up in her intestines."],["✋","Skin","Most of her lanugo is gone."]],
+  39: [["🧠","Brain","Her brain is still growing fast. It will keep growing after birth too."],["🫁","Lungs","Her lungs are ready for her first breath."],["✋","Skin","Her skin is smoothing out."]],
+  40: [["❤️","Everything","All her systems are ready for life outside."],["🫁","First breath","Her lungs will fill with air for the very first time."],["🧠","Brain","Her brain is ready to learn all about her family."]]
+};
+
+/* How Mom might be feeling: common things many moms notice around each stage.
+   Every pregnancy is different. */
+(function(){
+  var R = [
+    [4, 5, [["🩸","Light spotting","Some light spotting or cramping can happen as baby settles in."],["😴","Tiredness","Feeling more tired than usual is very common."],["🍈","Tender breasts","Sore or tender breasts are often one of the first signs."],["🚽","More bathroom trips","You may need to pee more often."]]],
+    [6, 8, [["🤢","Morning sickness","Nausea can hit any time of day, not just mornings."],["😴","Big tiredness","First trimester fatigue is real. Rest when you can."],["👃","Super smell","Smells can feel much stronger than usual."],["🍕","Cravings & aversions","Some foods may sound amazing, and others not at all."],["😢","Mood swings","Hormones can make feelings go up and down."]]],
+    [9, 10, [["🤢","Peak nausea","Nausea often peaks around weeks 9 to 10."],["🎈","Bloating","Feeling bloated or gassy is common."],["🤕","Headaches","Mild headaches can come and go."],["💧","Constipation","Things may slow down. Water and fiber help."]]],
+    [11, 12, [["🌤️","Nausea easing","For many moms, nausea starts to ease soon."],["🔥","Heartburn","Heartburn can start showing up."],["💫","Dizziness","Stand up slowly if you feel lightheaded."],["✨","Skin changes","Some moms get the glow, others get breakouts."]]],
+    [13, 14, [["⚡","Energy coming back","Many moms feel more energy in the second trimester."],["🍽️","Appetite returns","Food may sound good again."],["🤧","Stuffy nose","Pregnancy can cause a stuffy nose."],["🤰","Showing sooner","Second-time moms often show earlier."]]],
+    [15, 16, [["🦋","First flutters","Second-time moms may feel little flutters around now."],["🦷","Bleeding gums","Gums can bleed more easily. Use a soft toothbrush."],["👃","Nosebleeds","Extra blood flow can cause small nosebleeds."],["🔙","Backaches","A growing belly can strain your back."]]],
+    [17, 18, [["🦵","Leg cramps","Leg cramps at night are common. Stretching helps."],["🍪","Hungrier","Your appetite may pick up."],["💫","Dizziness","Lying on your side can help if you feel woozy."],["🦋","More movement","Those flutters get easier to notice."]]],
+    [19, 20, [["⚡","Round ligament pain","Quick sharp twinges in your lower belly or sides are common."],["🫃","Belly button","Your belly button may start to pop out."],["〰️","Linea nigra","A dark line may appear down your belly."],["🦶","Swollen feet","Feet and ankles may swell a little."]]],
+    [21, 22, [["💪","Practice squeezes","Braxton Hicks, painless tightening, may start."],["〰️","Stretch marks","Stretch marks may appear as your belly grows."],["🦵","Varicose veins","Veins in your legs may show more."],["💃","Strong kicks","Her kicks are getting easier to feel."]]],
+    [23, 24, [["🦶","Swollen ankles","Puffy ankles are common, especially later in the day."],["🍬","Glucose test","The glucose screening is usually between weeks 24 and 28."],["🪶","Itchy belly","Stretching skin can feel itchy. Lotion helps."],["😴","Sleep trouble","Getting comfy at night is getting harder."]]],
+    [25, 26, [["🔥","Heartburn","Heartburn may get stronger. Smaller meals can help."],["🦵","Restless legs","Restless legs at night can happen."],["✋","Tingly hands","Some moms get tingly or numb hands."],["🛏️","Sleep","A pregnancy pillow can be a game changer."]]],
+    [27, 28, [["🌬️","Short of breath","Baby is crowding your lungs a bit."],["💪","Braxton Hicks","Practice contractions may happen more often."],["👣","Kick counts","Many providers suggest counting kicks starting around now."],["🦵","Leg cramps","Leg cramps may come back."]]],
+    [29, 30, [["😴","Tired again","Third trimester tiredness often returns."],["🚽","Bathroom trips","Baby is pressing on your bladder again."],["🔥","Heartburn","Heartburn may be at its strongest."],["😢","Emotions","Feeling excited and nervous at the same time is normal."]]],
+    [31, 32, [["🍼","Leaky breasts","Some moms leak a little colostrum."],["🌬️","Short of breath","Breathing may feel harder."],["🔙","Backaches","Your back is carrying a lot. Take breaks."],["💪","Braxton Hicks","Practice squeezes are more noticeable."]]],
+    [33, 34, [["⬇️","Pelvic pressure","You may feel more pressure low in your pelvis."],["🦶","Swelling","Hands and feet may swell."],["😴","Fatigue","Getting around takes more energy."],["🪶","Itchy skin","Itchy skin is common as your belly stretches."]]],
+    [35, 36, [["⬇️","Baby drops","When she drops lower, breathing gets easier but bathroom trips increase."],["🏠","Nesting","You may get a sudden urge to clean and organize."],["⬇️","Pelvic pressure","More pressure as she settles into position."],["😴","Sleep","Sleep may be broken up. Nap when you can."]]],
+    [37, 38, [["💪","Braxton Hicks","Practice contractions may come more often."],["🏠","Nesting","The nesting urge may be strong."],["⚡","Sharp twinges","Quick zings in your pelvis can happen as she moves down."],["😴","Insomnia","Trouble sleeping is common near the end."]]],
+    [39, 40, [["⏳","Waiting","Feeling impatient is totally normal."],["⚡","Pelvic zings","Sharp pelvic twinges can happen."],["🧴","Signs of labor","Watch for regular contractions, your water breaking, or the mucus plug."],["💗","Almost there","You're so close to meeting her!"]]]
+  ];
+  var out = {};
+  R.forEach(function(r){ for (var w = r[0]; w <= r[1]; w++) out[w] = r[2]; });
+  window.BABY.body = out;
+})();
+
+window.BABY.callDoc = "Call your doctor or midwife right away for bleeding, fluid leaking, a severe headache, vision changes, fever, severe or constant belly pain, heavy vomiting, or if she's moving less than usual later in pregnancy.";
