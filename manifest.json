@@ -1,0 +1,14 @@
+{
+  "name": "Baby Girl Siegel",
+  "short_name": "Baby Siegel",
+  "description": "Our baby girl's daily size, fun facts and countdown",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff6f9",
+  "theme_color": "#f48fb1",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
