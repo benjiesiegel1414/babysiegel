@@ -230,8 +230,8 @@ footer .hrt{color:var(--pink2)}
   <section class="card rv" id="reveal" aria-label="Boy or girl">
     <div class="lbl">💙 Boy or girl? 💗</div>
     <div id="rvBefore">
-      <h2>Boy or girl? We'll tell you Friday!</h2>
-      <div class="when">Sometime on Friday, December 4, we'll be sending each of you a text or a call to let you know. Get your guess in before then!</div>
+      <h2>Boy or girl? We'll tell you Thursday at 1 PM!</h2>
+      <div class="when">On Thursday, December 3 at 1:00 PM Eastern, we'll be sending each of you a text or a call to let you know. Get your guess in before then!</div>
       <div class="when" style="margin-top:14px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase">Guessing closes in</div><div class="tb" id="tb"><div><b id="cdD">-</b><small>DAYS</small></div><div><b id="cdH">-</b><small>HRS</small></div><div><b id="cdM">-</b><small>MIN</small></div><div><b id="cdS">-</b><small>SEC</small></div></div>
       <div class="gform" id="gform">
         <div class="q">Make your guess!</div>
@@ -244,7 +244,7 @@ footer .hrt{color:var(--pink2)}
     </div>
     <div id="rvNow" style="display:none">
       <h2>Guessing is closed! 🎉</h2>
-      <div class="when">Keep your phone close today. We'll be texting or calling each of you to share the news! 💛</div>
+      <div class="when">Keep your phone close. We're texting or calling each of you right now to share the news! 💛</div>
     </div>
     <div class="tally" id="tally" style="display:none">
       <div class="tbar"><i class="b" id="tbB" style="width:50%"></i><i class="g" id="tbG" style="width:50%"></i></div>
@@ -612,9 +612,9 @@ footer .hrt{color:var(--pink2)}
 </script>
 
 <script>
-/* Boy or girl guesses. Guessing closes Fri Dec 4, 2026 at 12:00 AM ET; the news goes out by text or call that day. */
+/* Boy or girl guesses. Guessing closes Thu Dec 3, 2026 at 1:00 PM ET, when the news goes out by text or call. */
 (function(){
-  var REVEAL = Date.UTC(2026, 11, 4, 5, 0, 0);
+  var REVEAL = Date.UTC(2026, 11, 3, 18, 0, 0);
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf-_WB8y-NZIukcHY9yw4jlOCKmiw2TKS7ZTXZlAd94k2jlXw/formResponse';
   var F_NAME = 'entry.1182458228', F_GUESS = 'entry.366315651';
   var SHEET = 'https://docs.google.com/spreadsheets/d/1D0ZMXEl03mqFjuR_HALthn1GeQTzZ1PG5AzjSJd2dPY/gviz/tq?gid=71600717&tqx=out:json;responseHandler:bsGuesses';
@@ -647,7 +647,7 @@ footer .hrt{color:var(--pink2)}
   function showMine(){
     if (!mine) return;
     $('gform').style.display = 'none'; $('mine').style.display = 'block';
-    $('mine').innerHTML = (mine.g === 'Boy' ? '💙' : '💗') + ' ' + esc(mine.n) + ', you are Team ' + esc(mine.g) + '!<small>Watch for our text or call on Friday to see if you were right! <a href="#" id="chg">Change my guess</a></small>';
+    $('mine').innerHTML = (mine.g === 'Boy' ? '💙' : '💗') + ' ' + esc(mine.n) + ', you are Team ' + esc(mine.g) + '!<small>Watch for our text or call Thursday at 1 PM ET to see if you were right! <a href="#" id="chg">Change my guess</a></small>';
     $('chg').addEventListener('click', function(e){ e.preventDefault(); $('mine').style.display = 'none'; $('gform').style.display = 'block'; $('gName').value = mine.n; });
   }
   $('gGo').addEventListener('click', function(){
