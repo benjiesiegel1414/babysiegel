@@ -249,6 +249,7 @@ footer .hrt{color:var(--pink2)}
     <div class="tally" id="tally" style="display:none">
       <div class="tbar"><i class="b" id="tbB" style="width:50%"></i><i class="g" id="tbG" style="width:50%"></i></div>
       <div class="tleg"><span class="b" id="tlB"></span><span class="g" id="tlG"></span></div>
+      <div class="when" style="margin-top:14px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase">Who has guessed so far</div>
       <div class="names" id="names"></div>
     </div>
   </section>
@@ -655,8 +656,7 @@ footer .hrt{color:var(--pink2)}
     var body = new URLSearchParams(); body.append(F_NAME, n); body.append(F_GUESS, pick);
     fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).then(function(){
       mine = { n: n, g: pick }; try { localStorage.setItem('bs_guess', JSON.stringify(mine)); } catch(e) {}
-      guesses = guesses.filter(function(x){ return x.n.toLowerCase() !== n.toLowerCase(); }).concat([{ n: n, g: pick }]);
-      $('gMsg').textContent = ''; showMine(); drawTally();
+      $('gMsg').textContent = ''; showMine(); combine();
     }).catch(function(){ $('gMsg').textContent = 'Hmm, that did not go through. Please try again.'; $('gGo').disabled = false; });
   });
   showMine();
@@ -667,22 +667,27 @@ footer .hrt{color:var(--pink2)}
     $('tally').style.display = 'block';
     $('tbB').style.width = (b / guesses.length * 100) + '%'; $('tbG').style.width = (g / guesses.length * 100) + '%';
     $('tlB').textContent = '💙 Team Boy: ' + b; $('tlG').textContent = 'Team Girl: ' + g + ' 💗';
-    $('names').innerHTML = guesses.map(function(x){ return '<span class="' + (x.g === 'Boy' ? 'b' : 'g') + '">' + esc(x.n) + '</span>'; }).join('');
+    $('names').innerHTML = guesses.map(function(x){ return '<span class="' + (x.g === 'Boy' ? 'b' : 'g') + '">' + (x.g === 'Boy' ? '💙 ' : '💗 ') + esc(x.n) + '</span>'; }).join('');
+  }
+  // guesses = the saved list (guesses.json) + the live sheet when it's shared + this visitor's own guess
+  var saved = [], live = [];
+  function combine(){
+    var seen = {}, out = [];
+    saved.concat(live, mine ? [mine] : []).forEach(function(x){ if (x && x.n && (x.g === 'Boy' || x.g === 'Girl')) seen[String(x.n).trim().toLowerCase()] = { n: String(x.n).trim().slice(0, 40), g: x.g }; });
+    for (var k in seen) out.push(seen[k]);
+    guesses = out; drawTally();
   }
   window.bsGuesses = function(r){
     try {
-      var seen = {}, out = [];
-      (r.table.rows || []).forEach(function(row){
-        var c = row.c || [], g = c[1] && c[1].v, n = c[2] && c[2].v;
-        if (!n || (g !== 'Boy' && g !== 'Girl')) return;
-        n = String(n).trim().slice(0, 40); seen[n.toLowerCase()] = { n: n, g: g };
-      });
-      for (var k in seen) out.push(seen[k]);
-      if (mine && !seen[mine.n.toLowerCase()]) out.push(mine);
-      guesses = out; drawTally();
+      live = [];
+      (r.table.rows || []).forEach(function(row){ var c = row.c || []; if (c[2] && c[2].v) live.push({ n: c[2].v, g: c[1] && c[1].v }); });
+      combine();
     } catch(e) {}
   };
-  function loadGuesses(){ var s = document.createElement('script'); s.src = SHEET + '&t=' + Date.now(); s.onerror = function(){ if (mine && !guesses.length) { guesses = [mine]; drawTally(); } }; document.body.appendChild(s); setTimeout(function(){ s.remove(); }, 15000); }
+  function loadGuesses(){
+    fetch('/guesses.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : []; }).then(function(j){ saved = Array.isArray(j) ? j : []; combine(); }).catch(function(){ combine(); });
+    var s = document.createElement('script'); s.src = SHEET + '&t=' + Date.now(); document.body.appendChild(s); setTimeout(function(){ s.remove(); }, 15000);
+  }
   loadGuesses(); setInterval(loadGuesses, 60000);
 
   function openReveal(){
