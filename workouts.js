@@ -1,9 +1,11 @@
-/* Mama's Workout programs. To add a day, copy a block and bump "day".
-   type "check" = one tap when done; type "sets" = one bubble per set. */
+/* Mama's Workout programs. She rotates through them in order (A, B, C, then back to A).
+   type "check" = one tap when done; type "sets" = one bubble per set.
+   MAMA_START = first day the monthly calendar counts (days before it stay blank). */
+window.MAMA_START = "2026-12-21";
 window.MAMA_WORKOUTS = [
   {
-    day: 1,
-    title: "Day 1",
+    id: "A",
+    title: "Workout A",
     moves: [
       { id: "treadmill", emoji: "🚶‍♀️", name: "Light Treadmill Walk", detail: "Warm-up, easy pace", type: "check" },
       { id: "sl-rows", emoji: "🏋️‍♀️", name: "Stiff-Legged Barbell Rows", detail: "10 lb on each side", type: "sets", sets: 4, reps: 12 },

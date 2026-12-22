@@ -43,7 +43,6 @@ p{line-height:1.6}
 .days::-webkit-scrollbar{display:none}
 .days button{flex:none;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);cursor:pointer}
 .days button.on{border-color:var(--rose);color:var(--rose);background:var(--blush)}
-.days button.done::after{content:" ✓";color:var(--green)}
 .prog{background:linear-gradient(160deg,#fff 0%,#fff3f7 60%,#fbeaff 100%)}
 .prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .prog .pct{font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;color:var(--rose);line-height:1}
@@ -72,11 +71,28 @@ p{line-height:1.6}
 .finish.show{display:block}
 .finish .big{font-size:44px}
 .finish .hand{font-family:'Pacifico',cursive;font-size:26px;color:var(--rose);line-height:1.4}
-.hist li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1.5px dashed var(--line);font-weight:700;font-size:15px}
-.hist li:last-child{border-bottom:0}
-.hist li span{color:var(--soft);font-weight:600}
-.hist .none{color:var(--soft);font-weight:600;font-size:14.5px;padding-top:8px}
-.reset{display:block;margin:16px auto 0;border:0;background:none;color:var(--soft);font-family:'Nunito',sans-serif;font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:8px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.calhead h2{margin:0;font-size:21px;text-align:center;flex:1}
+.calhead button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--rose);font-size:24px;line-height:1;cursor:pointer;font-family:'Fredoka',sans-serif}
+.calhead button:disabled{opacity:.3;cursor:default}
+.calsum{text-align:center;font-weight:800;font-size:13.5px;color:var(--soft);margin-top:4px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{margin-top:14px;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;color:var(--soft)}
+.grid{margin-top:6px}
+.grid .day{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);background:#fbf3f6}
+.grid .day.g{background:#2e9e6f;color:#fff}
+.grid .day.r{background:#e5484d;color:#fff}
+.grid .day.t{box-shadow:0 0 0 3px var(--lav2)}
+.grid .day small{position:absolute;right:4px;bottom:2px;font-size:9px;font-weight:700;opacity:.9}
+.key{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:12.5px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.key i.g{background:#2e9e6f}.key i.r{background:#e5484d}.key i.t{background:#fbf3f6;box-shadow:0 0 0 2.5px var(--lav2)}
+.days button{flex:1;min-width:96px;line-height:1.2}
+.days button small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--soft);margin-top:1px}
+.days button small.ok{color:var(--green)}
+.calhead button:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
+.reset{display:block;margin:12px auto 0;border:0;background:none;color:var(--soft);font-family:'Nunito',sans-serif;font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:8px}
 footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-height:1.6;font-weight:600}
 @media (prefers-reduced-motion:reduce){.bow{animation:none}.bar i,.set{transition:none}}
 </style>
@@ -93,7 +109,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     <div class="sub">Tap each part as you finish it</div>
   </header>
 
-  <div class="days" id="days" role="tablist" aria-label="Workout days"></div>
+  <div class="days" id="days" role="tablist" aria-label="Workouts"></div>
 
   <section class="card prog" aria-live="polite">
     <div class="lbl" id="dayLbl"></div>
@@ -106,14 +122,22 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <section class="card finish" id="finish">
     <div class="big">🎉</div>
     <div class="hand">Workout complete!</div>
-    <p>Great job, Mama. So proud of you.</p>
+    <p>Great job, Mama. Today is green on the calendar.</p>
   </section>
 
-  <section class="card">
-    <div class="lbl">Progress</div>
-    <h2>Workouts finished</h2>
-    <ul class="hist" id="hist"></ul>
-    <button type="button" class="reset" id="reset">Start this day over</button>
+  <button type="button" class="reset" id="reset">Start this workout over</button>
+
+  <section class="card cal" id="monthly" aria-label="Monthly progress">
+    <div class="lbl">Monthly progress</div>
+    <div class="calhead">
+      <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+      <h2 id="calTitle"></h2>
+      <button type="button" id="calNext" aria-label="Next month">›</button>
+    </div>
+    <div class="calsum" id="calSum"></div>
+    <div class="dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+    <div class="grid" id="calGrid"></div>
+    <div class="key"><span><i class="g"></i>Worked out</span><span><i class="r"></i>Missed</span><span><i class="t"></i>Today</span></div>
   </section>
 
   <footer>Made with <span class="hrt">♥</span> for Mama<br>Progress is saved on this phone.</footer>
@@ -122,37 +146,57 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
 <script src="/workouts.js"></script>
 <script>
 (function(){
-  var DAYS = window.MAMA_WORKOUTS || [], KEY = 'mamaWorkout.v1';
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var WS = window.MAMA_WORKOUTS || [], START = window.MAMA_START || null, KEY = 'mamaWorkout.v2';
   function $(id){ return document.getElementById(id); }
-  function dayState(d){ var k = 'd' + d.day; if (!state[k]) state[k] = { m: {}, doneAt: null }; return state[k]; }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var TODAY = iso(new Date());
+
+  // state: log = { "YYYY-MM-DD": "A" } (days she finished a workout); ses = today's checkmarks
+  var state = { log: {}, ses: null };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.log) state = s; } catch (e) {}
+  try { // carry over a finish recorded by the first version of this page
+    var old = JSON.parse(localStorage.getItem('mamaWorkout.v1') || 'null');
+    if (old && old.d1 && old.d1.doneAt && WS[0]) { var od = iso(new Date(old.d1.doneAt)); if (!state.log[od]) state.log[od] = WS[0].id; localStorage.removeItem('mamaWorkout.v1'); }
+  } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function byId(id){ for (var i = 0; i < WS.length; i++) if (WS[i].id === id) return i; return -1; }
+  // rotation: the workout after the last one she finished
+  function nextUp(){
+    var days = Object.keys(state.log).filter(function(d){ return d < TODAY; }).sort();
+    if (!days.length) return 0;
+    var i = byId(state.log[days[days.length - 1]]);
+    return i < 0 ? 0 : (i + 1) % WS.length;
+  }
+  // checkmarks only last for the day: a new day starts fresh
+  if (state.ses && (state.ses.date !== TODAY || byId(state.ses.w) < 0)) state.ses = null;
+  var cur = state.ses ? byId(state.ses.w) : (state.log[TODAY] && byId(state.log[TODAY]) >= 0 ? byId(state.log[TODAY]) : nextUp());
+  var UP = nextUp();
+
+  function ses(){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) state.ses = { w: w.id, date: TODAY, m: {} }; return state.ses; }
   function total(m){ return m.type === 'sets' ? m.sets : 1; }
-  function done(d, m){ return Math.min(total(m), dayState(d).m[m.id] || 0); }
-  function counts(d){ var t = 0, c = 0; d.moves.forEach(function(m){ t += total(m); c += done(d, m); }); return [c, t]; }
-
-  // open on the first day that isn't finished yet
-  var cur = 0;
-  for (var i = 0; i < DAYS.length; i++) { var x = counts(DAYS[i]); if (x[0] < x[1]) { cur = i; break; } cur = i; }
-
-  function fmt(iso){ try { return new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+  function done(m){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) return 0; return Math.min(total(m), state.ses.m[m.id] || 0); }
+  function counts(){ var t = 0, c = 0; WS[cur].moves.forEach(function(m){ t += total(m); c += done(m); }); return [c, t]; }
 
   function renderDays(){
     var el = $('days'); el.innerHTML = '';
-    DAYS.forEach(function(d, i){
-      var c = counts(d), b = document.createElement('button');
-      b.type = 'button'; b.textContent = d.title; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
-      b.className = (i === cur ? 'on ' : '') + (c[0] >= c[1] ? 'done' : '');
-      b.addEventListener('click', function(){ cur = i; render(); });
+    WS.forEach(function(w, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      b.className = (i === cur ? 'on' : '');
+      b.appendChild(document.createTextNode(w.title));
+      if (state.log[TODAY] === w.id) { var k = document.createElement('small'); k.className = 'ok'; k.textContent = 'Done today ✓'; b.appendChild(k); }
+      else if (i === UP && WS.length > 1 && !state.log[TODAY]) { var u = document.createElement('small'); u.textContent = 'Up next'; b.appendChild(u); }
+      b.addEventListener('click', function(){ if (i === cur) return; cur = i; render(); });
       el.appendChild(b);
     });
   }
 
   function renderMoves(){
-    var d = DAYS[cur], el = $('moves'); el.innerHTML = '';
-    d.moves.forEach(function(m, idx){
-      var n = done(d, m), t = total(m);
+    var w = WS[cur], el = $('moves'); el.innerHTML = '';
+    w.moves.forEach(function(m, idx){
+      var n = done(m), t = total(m);
       var card = document.createElement('section'); card.className = 'card move' + (n >= t ? ' done' : '');
       var top = document.createElement('div'); top.className = 'top';
       var ic = document.createElement('div'); ic.className = 'ic'; ic.textContent = n >= t ? '✅' : m.emoji; ic.setAttribute('aria-hidden', 'true');
@@ -187,40 +231,56 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   }
 
   function setCount(m, v){
-    var d = DAYS[cur], ds = dayState(d);
-    ds.m[m.id] = v;
-    var c = counts(d);
-    if (c[0] >= c[1]) { if (!ds.doneAt) ds.doneAt = new Date().toISOString(); } else ds.doneAt = null;
+    var w = WS[cur]; ses().m[m.id] = v;
+    var c = counts();
+    if (c[0] >= c[1]) state.log[TODAY] = w.id;
+    else if (state.log[TODAY] === w.id) delete state.log[TODAY];
     save(); render();
   }
 
   function renderProgress(){
-    var d = DAYS[cur], c = counts(d), p = c[1] ? Math.round(c[0] / c[1] * 100) : 0;
-    $('dayLbl').textContent = d.title + ' progress';
+    var w = WS[cur], c = counts(), p = c[1] ? Math.round(c[0] / c[1] * 100) : 0;
+    $('dayLbl').textContent = w.title + ' progress';
     $('pct').textContent = p + '%';
     $('cnt').textContent = c[0] + ' of ' + c[1] + ' parts done';
     $('barFill').style.width = p + '%';
     $('finish').className = 'card finish' + (c[0] >= c[1] ? ' show' : '');
   }
 
-  function renderHist(){
-    var el = $('hist'); el.innerHTML = '';
-    var any = false;
-    DAYS.forEach(function(d){
-      var ds = dayState(d); if (!ds.doneAt) return; any = true;
-      var li = document.createElement('li'); li.appendChild(document.createTextNode('✅ ' + d.title));
-      var sp = document.createElement('span'); sp.textContent = fmt(ds.doneAt); li.appendChild(sp); el.appendChild(li);
-    });
-    if (!any) { var li = document.createElement('li'); li.className = 'none'; li.textContent = 'Nothing finished yet. Day 1 is waiting!'; el.appendChild(li); }
+  // ----- monthly calendar -----
+  var now = new Date(), vy = now.getFullYear(), vm = now.getMonth();
+  var firstDay = START || TODAY;
+  Object.keys(state.log).forEach(function(d){ if (d < firstDay) firstDay = d; });
+  function renderCal(){
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    $('calTitle').textContent = MONTHS[vm] + ' ' + vy;
+    var grid = $('calGrid'); grid.innerHTML = '';
+    var lead = new Date(vy, vm, 1).getDay(), n = new Date(vy, vm + 1, 0).getDate(), did = 0, miss = 0;
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+    for (var d = 1; d <= n; d++) {
+      var key = vy + '-' + pad(vm + 1) + '-' + pad(d), c = document.createElement('span'), cls = 'day', lab = MONTHS[vm] + ' ' + d;
+      c.textContent = d;
+      if (state.log[key]) { cls += ' g'; did++; lab += ', worked out'; var w = WS[byId(state.log[key])]; if (w) { var t = document.createElement('small'); t.textContent = w.id; c.appendChild(t); lab += ', ' + w.title; } }
+      else if (key >= firstDay && key < TODAY) { cls += ' r'; miss++; lab += ', missed'; }
+      if (key === TODAY) { cls += ' t'; lab += ', today'; }
+      c.className = cls; c.setAttribute('aria-label', lab);
+      grid.appendChild(c);
+    }
+    $('calSum').textContent = did + (did === 1 ? ' workout' : ' workouts') + ' this month' + (miss ? ' · ' + miss + ' missed' : '');
+    var fm = firstDay.slice(0, 7), cm = vy + '-' + pad(vm + 1), tm = TODAY.slice(0, 7);
+    $('calPrev').disabled = cm <= fm; $('calNext').disabled = cm >= tm;
   }
+  $('calPrev').addEventListener('click', function(){ vm--; if (vm < 0) { vm = 11; vy--; } renderCal(); });
+  $('calNext').addEventListener('click', function(){ vm++; if (vm > 11) { vm = 0; vy++; } renderCal(); });
 
-  function render(){ if (!DAYS.length) return; renderDays(); renderProgress(); renderMoves(); renderHist(); }
+  function render(){ if (!WS.length) return; renderDays(); renderProgress(); renderMoves(); renderCal(); }
 
   var armed = false, rb = $('reset');
   rb.addEventListener('click', function(){
-    if (!armed) { armed = true; rb.textContent = 'Tap again to clear ' + DAYS[cur].title; setTimeout(function(){ armed = false; rb.textContent = 'Start this day over'; }, 4000); return; }
-    armed = false; rb.textContent = 'Start this day over';
-    state['d' + DAYS[cur].day] = { m: {}, doneAt: null }; save(); render();
+    if (!armed) { armed = true; rb.textContent = 'Tap again to clear ' + WS[cur].title; setTimeout(function(){ armed = false; rb.textContent = 'Start this workout over'; }, 4000); return; }
+    armed = false; rb.textContent = 'Start this workout over';
+    if (state.log[TODAY] === WS[cur].id) delete state.log[TODAY];
+    state.ses = null; save(); render();
   });
 
   render();
