@@ -25,5 +25,17 @@ window.MAMA_WORKOUTS = [
       { id: "calf", emoji: "🦶", name: "Standing Calf Raises", detail: "20 lb in each hand", type: "sets", sets: 3, reps: 15 },
       { id: "db-curl", emoji: "💪", name: "Dumbbell Curls", detail: "15 lb in each hand", type: "sets", sets: 3, reps: 12 }
     ]
+  },
+  {
+    id: "C",
+    title: "Workout C",
+    moves: [
+      { id: "treadmill", emoji: "🚶‍♀️", name: "Light Treadmill Walk", detail: "Warm-up, easy pace", type: "check" },
+      { id: "bw-squats", emoji: "🦵", name: "Bodyweight Squats", detail: "No weight", type: "sets", sets: 4, reps: 20 },
+      { id: "db-sldl", emoji: "🏋️‍♀️", name: "Dumbbell Stiff-Legged Deadlifts", detail: "20 lb in each hand", type: "sets", sets: 3, reps: 15 },
+      { id: "walk-lunge", emoji: "🏃‍♀️", name: "Bodyweight Walking Lunges", detail: "No weight, 12 each leg", type: "sets", sets: 3, reps: 12 },
+      { id: "bridge", emoji: "🍑", name: "Glute Bridges", detail: "No weight", type: "sets", sets: 4, reps: 20 },
+      { id: "squat-hold", emoji: "⏱️", name: "Squat Hold", detail: "Hold 30 seconds each", type: "sets", sets: 3, reps: "30s" }
+    ]
   }
 ];
