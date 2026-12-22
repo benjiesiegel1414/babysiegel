@@ -41,8 +41,8 @@ h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:var(--i
 p{line-height:1.6}
 .days{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.days button{flex:none;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);cursor:pointer}
-.days button.on{border-color:var(--rose);color:var(--rose);background:var(--blush)}
+.days div{flex:none;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);cursor:pointer}
+.days div.on{border-color:var(--rose);color:var(--rose);background:var(--blush)}
 .prog{background:linear-gradient(160deg,#fff 0%,#fff3f7 60%,#fbeaff 100%)}
 .prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .prog .pct{font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;color:var(--rose);line-height:1}
@@ -66,7 +66,7 @@ p{line-height:1.6}
 .set small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.06em;line-height:1;margin-top:-2px}
 .chk{width:100%;margin-top:14px;border:2.5px solid var(--pink);background:#fff;color:var(--pink2);font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;border-radius:999px;padding:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chk.on{background:var(--green);border-color:var(--green);color:#fff}
-.set:focus-visible,.chk:focus-visible,.days button:focus-visible,.tabs a:focus-visible,.reset:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
+.set:focus-visible,.chk:focus-visible,.tabs a:focus-visible,.reset:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
 .finish{display:none;text-align:center;background:linear-gradient(160deg,#f4fcf8,#fff3f7)}
 .finish.show{display:block}
 .finish .big{font-size:44px}
@@ -88,9 +88,11 @@ p{line-height:1.6}
 .key span{display:flex;align-items:center;gap:5px}
 .key i{width:14px;height:14px;border-radius:5px;display:inline-block}
 .key i.g{background:#2e9e6f}.key i.r{background:#e5484d}.key i.t{background:#fbf3f6;box-shadow:0 0 0 2.5px var(--lav2)}
-.days button{flex:1;min-width:96px;line-height:1.2}
-.days button small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--soft);margin-top:1px}
-.days button small.ok{color:var(--green)}
+.days div{flex:1;min-width:96px;line-height:1.2}
+.days div small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--soft);margin-top:1px}
+.days div small.ok{color:var(--green)}
+.days div{text-align:center;cursor:default;opacity:.55}
+.days div.on{opacity:1}
 .calhead button:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
 .reset{display:block;margin:12px auto 0;border:0;background:none;color:var(--soft);font-family:'Nunito',sans-serif;font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:8px}
 footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-height:1.6;font-weight:600}
@@ -109,7 +111,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     <div class="sub">Tap each part as you finish it</div>
   </header>
 
-  <div class="days" id="days" role="tablist" aria-label="Workouts"></div>
+  <div class="days" id="days" role="list" aria-label="Workout rotation"></div>
 
   <section class="card prog" aria-live="polite">
     <div class="lbl" id="dayLbl"></div>
@@ -179,16 +181,20 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   function done(m){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) return 0; return Math.min(total(m), state.ses.m[m.id] || 0); }
   function counts(){ var t = 0, c = 0; WS[cur].moves.forEach(function(m){ t += total(m); c += done(m); }); return [c, t]; }
 
+  // rotation strip: shows the order and which workout is today's (not tappable; it moves on by itself)
   function renderDays(){
     var el = $('days'); el.innerHTML = '';
+    var after = (cur + 1) % WS.length;
     WS.forEach(function(w, i){
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      var b = document.createElement('div');
+      b.setAttribute('role', 'listitem'); if (i === cur) b.setAttribute('aria-current', 'true');
       b.className = (i === cur ? 'on' : '');
       b.appendChild(document.createTextNode(w.title));
-      if (state.log[TODAY] === w.id) { var k = document.createElement('small'); k.className = 'ok'; k.textContent = 'Done today ✓'; b.appendChild(k); }
-      else if (i === UP && WS.length > 1 && !state.log[TODAY]) { var u = document.createElement('small'); u.textContent = 'Up next'; b.appendChild(u); }
-      b.addEventListener('click', function(){ if (i === cur) return; cur = i; render(); });
+      var k = document.createElement('small');
+      if (i === cur) { if (state.log[TODAY] === w.id) { k.className = 'ok'; k.textContent = 'Done today \u2713'; } else k.textContent = 'Today'; }
+      else if (i === after && WS.length > 1) k.textContent = 'Next';
+      else k.innerHTML = '&nbsp;';
+      b.appendChild(k);
       el.appendChild(b);
     });
   }
