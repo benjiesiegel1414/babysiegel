@@ -27,8 +27,8 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;
   background-image:radial-gradient(circle at 12% 8%,#ffd6e5 0,rgba(255,214,229,0) 32%),radial-gradient(circle at 92% 18%,#eadcff 0,rgba(234,220,255,0) 30%),radial-gradient(circle at 50% 100%,#ffe9d9 0,rgba(255,233,217,0) 40%);background-attachment:fixed}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.tabs{display:flex;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);margin-bottom:12px}
-.tabs a{flex:1;text-align:center;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);padding:10px 8px;border-radius:999px;white-space:nowrap}
+.tabs{display:flex;gap:3px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);margin-bottom:12px}
+.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(11.5px,3.55vw,15px);color:var(--soft);padding:11px 5px;border-radius:999px;white-space:nowrap}
 .tabs a.on{background:var(--rose);color:#fff;box-shadow:0 6px 14px rgba(216,27,96,.28)}
 header{text-align:center;padding:6px 0 4px}
 .bow{font-size:34px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
@@ -104,6 +104,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <nav class="tabs" aria-label="Pages">
     <a href="/">🎀 Baby</a>
     <a href="/workout" class="on" aria-current="page">💪 Mama's Workout</a>
+    <a href="/photos">📷 Photo Update</a>
   </nav>
   <header>
     <div class="bow">💪</div>
