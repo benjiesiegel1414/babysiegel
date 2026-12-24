@@ -132,7 +132,11 @@
   $('connect').addEventListener('click', function(){ connect($('key').value); });
   $('share').addEventListener('click', function(){
     var l = location.origin + '/photos#key=' + token;
-    if (navigator.share) navigator.share({ url: l }).catch(function(){}); else navigator.clipboard.writeText(l).then(function(){ $('setStat').textContent = 'Link copied. Only send it to Mama.'; });
+    var st = $('setStat'), phone = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    function copied(){ st.className = 'stat ok'; st.textContent = 'Setup link copied. Paste it into a text to Mama, and only Mama.'; }
+    function manual(){ st.className = 'stat'; st.textContent = 'Could not copy the link here. Open this page on Mama\'s phone and paste the storage key there instead.'; }
+    function copy(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(copied, manual); else manual(); }
+    if (phone && navigator.share) navigator.share({ url: l }).catch(function(e){ if (!e || e.name !== 'AbortError') copy(); }); else copy();
   });
 
   var hk = /#key=([\w-]+)/.exec(location.hash);
