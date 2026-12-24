@@ -52,6 +52,18 @@ p{line-height:1.6}
 .today .big{font-size:52px;margin-top:8px}
 .today .hand{font-family:'Pacifico',cursive;font-size:25px;color:var(--rose);line-height:1.5}
 .prev img{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:20px;background:var(--blush);margin-top:14px}
+.pola{background:#fffdf8;margin:18px auto 4px;padding:12px 12px 0;max-width:340px;border-radius:5px;box-shadow:0 14px 30px rgba(90,58,74,.22),0 2px 5px rgba(90,58,74,.14);transform:rotate(-1.6deg)}
+.prev .pola img{display:block;width:100%;max-height:52vh;object-fit:cover;border-radius:2px;background:var(--blush);margin-top:0}
+.pola figcaption{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:86px;padding:8px 4px 12px}
+.pola .feel{font-family:'Pacifico',cursive;font-size:clamp(19px,5.8vw,25px);color:var(--rose);line-height:1.35;overflow-wrap:anywhere}
+.pola .feel:empty{display:none}
+.pola .feel.long{font-size:clamp(15px,4.4vw,18px);line-height:1.5}
+.pola .when{font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:var(--soft)}
+.polaimg{display:block;width:min(100%,300px);margin:16px auto 6px;border-radius:5px;box-shadow:0 14px 30px rgba(90,58,74,.22),0 2px 5px rgba(90,58,74,.14);transform:rotate(1.4deg)}
+.ask{display:block;margin-top:20px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:var(--rose)}
+.feelin{display:block;text-align:center;margin-top:8px;font-family:'Nunito',sans-serif;font-weight:700;line-height:1.45;resize:none}
+.feelin::placeholder{color:#c9b3bd;font-weight:600}
+.hint{margin-top:6px;font-size:13px;font-weight:700;color:var(--soft)}
 .btn{display:block;width:100%;min-height:52px;margin-top:12px;border:2.5px solid var(--rose);background:var(--rose);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;border-radius:999px;padding:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn.ghost{background:#fff;color:var(--rose);border-color:var(--pink)}
 .btn:disabled{opacity:.6}
@@ -94,13 +106,20 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
 
   <section class="card shot prev" id="prev" hidden>
     <div class="lbl">How does it look?</div>
-    <img id="prevImg" alt="The photo you just took">
+    <figure class="pola">
+      <img id="prevImg" alt="The photo you just took">
+      <figcaption><span class="feel" id="prevFeel"></span><span class="when" id="prevWhen"></span></figcaption>
+    </figure>
+    <label class="ask" for="feel">How's Mama feeling today?</label>
+    <textarea class="key feelin" id="feel" rows="3" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Tired but happy. She was kicking all morning."></textarea>
+    <div class="hint" id="feelHint">A sentence or two is perfect</div>
     <button type="button" class="btn" id="keep">Save this photo</button>
     <button type="button" class="btn ghost" id="again">Try again</button>
   </section>
 
   <section class="card shot today" id="today" hidden>
     <div class="lbl">Today's photo is in</div>
+    <img class="polaimg" id="todayImg" alt="Today's photo in its frame" hidden>
     <div class="big" aria-hidden="true">💗</div>
     <div class="hand">See you tomorrow, Mama!</div>
     <button type="button" class="reset" id="retake">Retake today's photo</button>
@@ -110,7 +129,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <section class="card shot" id="tally" hidden>
     <div class="lbl">Saved so far</div>
     <h2 id="count"></h2>
-    <p class="empty">They are kept private, so they never show up on this site. We'll look back at all of them together at the end.</p>
+    <p class="empty">Each one is saved privately in its own little frame, with how you were feeling that day. We'll look back at all of them together at the end.</p>
   </section>
 
   <details id="setup">
@@ -127,6 +146,6 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <footer>Made with love for Mama</footer>
 </div>
 <script src="/data.js"></script>
-<script src="/photos.js?v=2"></script>
+<script src="/photos.js?v=3"></script>
 </body>
 </html>
