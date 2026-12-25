@@ -66,7 +66,7 @@
       warm,
       bar("bench-vol", "🏋️", "Bench Press, Lighter Day", 3, dbl(135, 5, 10, 12, 175), "smooth reps, no grinding"),
       cab("row-2", "↔️", "Standing Cable Row", 3, 12, 15, "both handles"),
-      bw("bridge", "🌉", "Glute Bridges", 3, 15, 20, 4, "On the floor, bodyweight only. Squeeze at the top"),
+      { id: "step-ups", emoji: "🪜", name: "Block Step-Ups", detail: "One leg at a time, up and down under control" + (k >= 6 ? " · hold the " + (k >= 12 ? 25 : 15) + " lb dumbbells" : " · bodyweight"), type: "sets", sets: 3, reps: (10 + (k % 6)) + " each" },
       db("calf", "🦶", "Standing Calf Raises", 3, ladder([25, 30, 40, 50], 15, 20)),
       bw("leg-raise", "🦵", "Side-Lying Leg Raises", 3, 15, 20, 4, "Each side, slow and controlled"),
       bw("dead-bug", "🐞", "Dead Bugs", 3, 8, 12, 3, "Each side, slow. Keep breathing")
