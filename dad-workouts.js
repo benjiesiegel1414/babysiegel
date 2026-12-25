@@ -48,14 +48,14 @@
       warm,
       db("db-row", "🚣", "One-Arm Dumbbell Row", 4, ladder([50], 10, 14), "each side, hand on the bench"),
       cab("pulldown", "🧗", "Kneeling Cable Pulldown", 4, 10, 12, "high pulley, elbows to ribs"),
-      cab("cable-row", "↔️", "Seated Cable Row", 3, 12, 15, "low pulley"),
+      cab("cable-row", "↔️", "Standing One-Arm Cable Row", 3, 12, 15, "each side, stand tall"),
       cab("face-pull", "🎯", "Cable Face Pull", 3, 15, 18, "light, pull to your eyebrows"),
       bar("bb-curl", "💪", "Barbell Curl", 3, dbl(65, 5, 10, 12, 105)),
       db("hammer", "🔨", "Hammer Curls", 3, ladder([25, 30, 40], 10, 12))
     ]},
     { id: "C", title: "Shoulders & Arms", moves: [
       warm,
-      db("oh-press", "🙌", "Seated Dumbbell Shoulder Press", 4, ladder([40, 50], 8, 12)),
+      cab("cable-oh-press", "🙌", "Standing Cable Shoulder Press", 4, 10, 12, "low pulleys, both handles, press straight up"),
       cab("lat-raise", "🪽", "Cable Lateral Raise", 3, 12, 15, "each side"),
       cab("rear-delt", "🔙", "Rear Delt Cable Fly", 3, 15, 18, "cross the cables"),
       bar("cg-bench", "🏋️", "Close-Grip Bench Press", 3, dbl(135, 10, 8, 10, 185), "elbows tucked"),
@@ -66,9 +66,9 @@
       warm,
       bar("bench-vol", "🏋️", "Bench Press, Lighter Day", 3, dbl(135, 5, 10, 12, 175), "smooth reps, no grinding"),
       cab("row-2", "↔️", "Standing Cable Row", 3, 12, 15, "both handles"),
-      bw("bridge", "🌉", "Glute Bridges", 3, 15, 20, 4, "On the floor. Add the 50 lb dumbbell on your hips when 20 is easy"),
+      bw("bridge", "🌉", "Glute Bridges", 3, 15, 20, 4, "On the floor, bodyweight only. Squeeze at the top"),
       db("calf", "🦶", "Standing Calf Raises", 3, ladder([25, 30, 40, 50], 15, 20)),
-      bw("sit-stand", "🪑", "Sit-to-Stand Squats", 3, 10, 15, 4, "Bodyweight, to a bench. Skip if it bothers you at all"),
+      bw("leg-raise", "🦵", "Side-Lying Leg Raises", 3, 15, 20, 4, "Each side, slow and controlled"),
       bw("dead-bug", "🐞", "Dead Bugs", 3, 8, 12, 3, "Each side, slow. Keep breathing")
     ]}
   ];
