@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dad's Workout · Baby Siegel</title>
+<meta name="description" content="Dad's 4-day workout tracker with weekly progression.\">
+<!-- Private family site: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f8bbd0">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baby Siegel">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6fc;--card:#ffffff;--pink:#7fb0ea;--pink2:#3b82d6;--rose:#1d4f91;--blush:#e2edfb;--lav:#e6ecf7;--lav2:#8fa6c9;--mint:#dff7ee;--green:#2e9e6f;--peach:#e9f1fb;--ink:#1f2f45;--soft:#687a92;--line:#d4e1f2;--shadow:0 10px 30px rgba(29,79,145,.10),0 2px 6px rgba(29,79,145,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(circle at 12% 8%,#ffd6e5 0,rgba(255,214,229,0) 32%),radial-gradient(circle at 92% 18%,#eadcff 0,rgba(234,220,255,0) 30%),radial-gradient(circle at 50% 100%,#ffe9d9 0,rgba(255,233,217,0) 40%);background-attachment:fixed}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:3px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);margin-bottom:12px}
+.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(11.5px,3.55vw,15px);color:var(--soft);padding:11px 5px;border-radius:999px;white-space:nowrap}
+.tabs a.on{background:var(--rose);color:#fff;box-shadow:0 6px 14px rgba(29,79,145,.28)}
+header{text-align:center;padding:6px 0 4px}
+.bow{font-size:34px;display:inline-block;animation:wiggle 3s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(32px,9.5vw,44px);color:var(--rose);line-height:1.45;padding-bottom:4px;text-shadow:0 2px 0 #fff}
+.sub{font-family:'Fredoka',sans-serif;color:var(--soft);font-size:15px;margin-top:2px}
+.card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:20px 18px;margin-top:16px;border:1.5px solid #fff}
+.lbl{font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink2)}
+h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:var(--ink);margin:4px 0 2px;line-height:1.25}
+p{line-height:1.6}
+.days{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days div{flex:none;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);cursor:pointer}
+.days div.on{border-color:var(--rose);color:var(--rose);background:var(--blush)}
+.prog{background:linear-gradient(160deg,#fff 0%,#fff3f7 60%,#fbeaff 100%)}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prog .pct{font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;color:var(--rose);line-height:1}
+.prog .cnt{font-weight:800;font-size:13.5px;color:var(--soft)}
+.bar{height:14px;background:var(--blush);border-radius:999px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--rose));transition:width .35s ease}
+.move{transition:border-color .2s,background .2s}
+.move.done{border-color:#bfe8d5;background:#f4fcf8}
+.move .top{display:flex;gap:12px;align-items:center}
+.move .ic{flex:none;width:50px;height:50px;border-radius:16px;background:var(--blush);display:grid;place-items:center;font-size:26px}
+.move.done .ic{background:var(--mint)}
+.move .txt{flex:1;min-width:0}
+.move .n{font-family:'Fredoka',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink2)}
+.move h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.2;color:var(--ink)}
+.move .d{font-weight:700;font-size:14px;color:var(--soft);margin-top:2px}
+.move .rx{flex:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:var(--rose);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;white-space:nowrap}
+.sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.set{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--pink);background:#fff;color:var(--pink2);font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.set:active{transform:scale(.92)}
+.set.on{background:var(--green);border-color:var(--green);color:#fff}
+.set small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.06em;line-height:1;margin-top:-2px}
+.chk{width:100%;margin-top:14px;border:2.5px solid var(--pink);background:#fff;color:var(--pink2);font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;border-radius:999px;padding:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chk.on{background:var(--green);border-color:var(--green);color:#fff}
+.set:focus-visible,.chk:focus-visible,.tabs a:focus-visible,.reset:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
+.finish{display:none;text-align:center;background:linear-gradient(160deg,#f4fcf8,#fff3f7)}
+.finish.show{display:block}
+.finish .big{font-size:44px}
+.finish .hand{font-family:'Pacifico',cursive;font-size:26px;color:var(--rose);line-height:1.4}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.calhead h2{margin:0;font-size:21px;text-align:center;flex:1}
+.calhead button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--rose);font-size:24px;line-height:1;cursor:pointer;font-family:'Fredoka',sans-serif}
+.calhead button:disabled{opacity:.3;cursor:default}
+.calsum{text-align:center;font-weight:800;font-size:13.5px;color:var(--soft);margin-top:4px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{margin-top:14px;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;color:var(--soft)}
+.grid{margin-top:6px}
+.grid .day{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--soft);background:#fbf3f6}
+.grid .day.g{background:#2e9e6f;color:#fff}
+.grid .day.r{background:#e5484d;color:#fff}
+.grid .day.t{box-shadow:0 0 0 3px var(--lav2)}
+.grid .day small{position:absolute;right:4px;bottom:2px;font-size:9px;font-weight:700;opacity:.9}
+.key{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:12.5px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.key i.g{background:#2e9e6f}.key i.r{background:#e5484d}.key i.t{background:#fbf3f6;box-shadow:0 0 0 2.5px var(--lav2)}
+.days div{flex:1;min-width:96px;line-height:1.2}
+.days div small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--soft);margin-top:1px}
+.days div small.ok{color:var(--green)}
+.days div{text-align:center;cursor:default;opacity:.55}
+.days div.on{opacity:1}
+.calhead button:focus-visible{outline:3px solid var(--lav2);outline-offset:2px}
+.reset{display:block;margin:12px auto 0;border:0;background:none;color:var(--soft);font-family:'Nunito',sans-serif;font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:8px}
+footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-height:1.6;font-weight:600}
+@media (prefers-reduced-motion:reduce){.bow{animation:none}.bar i,.set{transition:none}}
+.wk{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:999px;background:var(--rose);color:#fff;font-weight:800;font-size:14px}
+.wk b{font-weight:800}.wk span{opacity:.85;font-weight:600}
+.tip{margin-top:10px;font-size:13px;color:var(--soft)}
+.days div{min-width:0;flex:1 1 0;padding:8px 4px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Pages">
+    <a href="/">🎀 Baby</a>
+    <a href="/workout">💪 Mama</a>
+    <a href="/dad" class="on" aria-current="page">🏋️ Dad</a>
+    <a href="/photos">📷 Photos</a>
+  </nav>
+  <header>
+    <div class="bow">🏋️</div>
+    <h1>Dad's Workout</h1>
+    <div class="sub">Tap each set as you finish it</div>
+    <div class="wk" id="wk"></div>
+    <div class="tip">Breathe out as you push or pull. No breath-holding and no grinding reps.</div>
+  </header>
+
+  <div class="days" id="days" role="list" aria-label="Workout rotation"></div>
+
+  <section class="card prog" aria-live="polite">
+    <div class="lbl" id="dayLbl"></div>
+    <div class="row"><div class="pct" id="pct">0%</div><div class="cnt" id="cnt"></div></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </section>
+
+  <div id="moves"></div>
+
+  <section class="card finish" id="finish">
+    <div class="big">🎉</div>
+    <div class="hand">Workout complete!</div>
+    <p>Nice work, Dad. Today is green on the calendar.</p>
+  </section>
+
+  <button type="button" class="reset" id="reset">Start this workout over</button>
+
+  <section class="card cal" id="monthly" aria-label="Monthly progress">
+    <div class="lbl">Monthly progress</div>
+    <div class="calhead">
+      <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+      <h2 id="calTitle"></h2>
+      <button type="button" id="calNext" aria-label="Next month">›</button>
+    </div>
+    <div class="calsum" id="calSum"></div>
+    <div class="dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+    <div class="grid" id="calGrid"></div>
+    <div class="key"><span><i class="g"></i>Worked out</span><span><i class="t"></i>Today</span></div>
+  </section>
+
+  <footer>Made with <span class="hrt">♥</span> for Dad<br>Progress is saved on this phone.</footer>
+</div>
+
+<script src="/dad-workouts.js"></script>
+<script>
+(function(){
+  var WS = window.DAD_WORKOUTS || [], START = window.DAD_START || null, KEY = 'dadWorkout.v1';
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var TODAY = iso(new Date());
+
+  // state: log = { "YYYY-MM-DD": "A" } (days she finished a workout); ses = today's checkmarks
+  var state = { log: {}, ses: null };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.log) state = s; } catch (e) {}
+  try { // carry over a finish recorded by the first version of this page
+    var old = JSON.parse(localStorage.getItem('dadWorkout.v0') || 'null');
+    if (old && old.d1 && old.d1.doneAt && WS[0]) { var od = iso(new Date(old.d1.doneAt)); if (!state.log[od]) state.log[od] = WS[0].id; localStorage.removeItem('dadWorkout.v0'); }
+  } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function byId(id){ for (var i = 0; i < WS.length; i++) if (WS[i].id === id) return i; return -1; }
+  // rotation: the workout after the last one she finished
+  function nextUp(){
+    var days = Object.keys(state.log).filter(function(d){ return d < TODAY; }).sort();
+    if (!days.length) return 0;
+    var i = byId(state.log[days[days.length - 1]]);
+    return i < 0 ? 0 : (i + 1) % WS.length;
+  }
+  // checkmarks only last for the day: a new day starts fresh
+  if (state.ses && (state.ses.date !== TODAY || byId(state.ses.w) < 0)) state.ses = null;
+  var cur = state.ses ? byId(state.ses.w) : (state.log[TODAY] && byId(state.log[TODAY]) >= 0 ? byId(state.log[TODAY]) : nextUp());
+  var UP = nextUp();
+
+  function ses(){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) state.ses = { w: w.id, date: TODAY, m: {} }; return state.ses; }
+  function total(m){ return m.type === 'sets' ? m.sets : 1; }
+  function done(m){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) return 0; return Math.min(total(m), state.ses.m[m.id] || 0); }
+  function counts(){ var t = 0, c = 0; WS[cur].moves.forEach(function(m){ t += total(m); c += done(m); }); return [c, t]; }
+
+  // rotation strip: shows the order and which workout is today's (not tappable; it moves on by itself)
+  function renderDays(){
+    var el = $('days'); el.innerHTML = '';
+    var after = (cur + 1) % WS.length;
+    WS.forEach(function(w, i){
+      var b = document.createElement('div');
+      b.setAttribute('role', 'listitem'); if (i === cur) b.setAttribute('aria-current', 'true');
+      b.className = (i === cur ? 'on' : '');
+      b.appendChild(document.createTextNode(w.title));
+      var k = document.createElement('small');
+      if (i === cur) { if (state.log[TODAY] === w.id) { k.className = 'ok'; k.textContent = 'Done today \u2713'; } else k.textContent = 'Today'; }
+      else if (i === after && WS.length > 1) k.textContent = 'Next';
+      else k.innerHTML = '&nbsp;';
+      b.appendChild(k);
+      el.appendChild(b);
+    });
+  }
+
+  function renderMoves(){
+    var w = WS[cur], el = $('moves'); el.innerHTML = '';
+    w.moves.forEach(function(m, idx){
+      var n = done(m), t = total(m);
+      var card = document.createElement('section'); card.className = 'card move' + (n >= t ? ' done' : '');
+      var top = document.createElement('div'); top.className = 'top';
+      var ic = document.createElement('div'); ic.className = 'ic'; ic.textContent = n >= t ? '✅' : m.emoji; ic.setAttribute('aria-hidden', 'true');
+      var txt = document.createElement('div'); txt.className = 'txt';
+      var num = document.createElement('div'); num.className = 'n'; num.textContent = idx === 0 && m.type === 'check' ? 'Warm-up' : 'Movement ' + idx;
+      var h = document.createElement('h3'); h.textContent = m.name;
+      var det = document.createElement('div'); det.className = 'd'; det.textContent = m.detail;
+      txt.appendChild(num); txt.appendChild(h); txt.appendChild(det);
+      top.appendChild(ic); top.appendChild(txt);
+      if (m.type === 'sets') { var rx = document.createElement('div'); rx.className = 'rx'; rx.textContent = m.sets + ' × ' + m.reps; top.appendChild(rx); }
+      card.appendChild(top);
+      if (m.type === 'sets') {
+        var row = document.createElement('div'); row.className = 'sets';
+        for (var s = 1; s <= m.sets; s++) (function(s){
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'set' + (s <= n ? ' on' : '');
+          b.setAttribute('aria-pressed', s <= n ? 'true' : 'false');
+          b.setAttribute('aria-label', m.name + ', set ' + s + ' of ' + m.sets + (s <= n ? ', done' : ''));
+          b.innerHTML = '<span>' + (s <= n ? '✓' : s) + '<small>SET</small></span>';
+          b.addEventListener('click', function(){ setCount(m, s <= n ? s - 1 : s); });
+          row.appendChild(b);
+        })(s);
+        card.appendChild(row);
+      } else {
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'chk' + (n ? ' on' : '');
+        c.setAttribute('aria-pressed', n ? 'true' : 'false');
+        c.textContent = n ? '✓ Done' : 'Tap when done';
+        c.addEventListener('click', function(){ setCount(m, n ? 0 : 1); });
+        card.appendChild(c);
+      }
+      el.appendChild(card);
+    });
+  }
+
+  function setCount(m, v){
+    var w = WS[cur]; ses().m[m.id] = v;
+    var c = counts();
+    if (c[0] >= c[1]) state.log[TODAY] = w.id;
+    else if (state.log[TODAY] === w.id) delete state.log[TODAY];
+    save(); render();
+  }
+
+  function renderProgress(){
+    var w = WS[cur], c = counts(), p = c[1] ? Math.round(c[0] / c[1] * 100) : 0;
+    $('dayLbl').textContent = w.title + ' progress';
+    $('pct').textContent = p + '%';
+    $('cnt').textContent = c[0] + ' of ' + c[1] + ' parts done';
+    $('barFill').style.width = p + '%';
+    $('finish').className = 'card finish' + (c[0] >= c[1] ? ' show' : '');
+  }
+
+  // ----- monthly calendar -----
+  var now = new Date(), vy = now.getFullYear(), vm = now.getMonth();
+  var firstDay = START || TODAY;
+  Object.keys(state.log).forEach(function(d){ if (d < firstDay) firstDay = d; });
+  function renderCal(){
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    $('calTitle').textContent = MONTHS[vm] + ' ' + vy;
+    var grid = $('calGrid'); grid.innerHTML = '';
+    var lead = new Date(vy, vm, 1).getDay(), n = new Date(vy, vm + 1, 0).getDate(), did = 0, miss = 0;
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+    for (var d = 1; d <= n; d++) {
+      var key = vy + '-' + pad(vm + 1) + '-' + pad(d), c = document.createElement('span'), cls = 'day', lab = MONTHS[vm] + ' ' + d;
+      c.textContent = d;
+      if (state.log[key]) { cls += ' g'; did++; lab += ', worked out'; var w = WS[byId(state.log[key])]; if (w) { var t = document.createElement('small'); t.textContent = w.id; c.appendChild(t); lab += ', ' + w.title; } }
+      
+      if (key === TODAY) { cls += ' t'; lab += ', today'; }
+      c.className = cls; c.setAttribute('aria-label', lab);
+      grid.appendChild(c);
+    }
+    $('calSum').textContent = did + (did === 1 ? ' workout' : ' workouts') + ' this month · goal is 4 a week';
+    var fm = firstDay.slice(0, 7), cm = vy + '-' + pad(vm + 1), tm = TODAY.slice(0, 7);
+    $('calPrev').disabled = cm <= fm; $('calNext').disabled = cm >= tm;
+  }
+  $('calPrev').addEventListener('click', function(){ vm--; if (vm < 0) { vm = 11; vy--; } renderCal(); });
+  $('calNext').addEventListener('click', function(){ vm++; if (vm > 11) { vm = 0; vy++; } renderCal(); });
+
+  function render(){ if (!WS.length) return; renderDays(); renderProgress(); renderMoves(); renderCal(); }
+
+  var armed = false, rb = $('reset');
+  rb.addEventListener('click', function(){
+    if (!armed) { armed = true; rb.textContent = 'Tap again to clear ' + WS[cur].title; setTimeout(function(){ armed = false; rb.textContent = 'Start this workout over'; }, 4000); return; }
+    armed = false; rb.textContent = 'Start this workout over';
+    if (state.log[TODAY] === WS[cur].id) delete state.log[TODAY];
+    state.ses = null; save(); render();
+  });
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('wk'); if (!el) return;
+  var wk = window.DAD_WEEK || 1, done = 0;
+  try { var st = JSON.parse(localStorage.getItem('dadWorkout.v1') || 'null'), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    if (st && st.log) Object.keys(st.log).forEach(function(d){ var p = d.split('-'); if (new Date(+p[0], +p[1] - 1, +p[2]) >= mon) done++; }); } catch (e) {}
+  el.innerHTML = '<b>Week ' + wk + '</b><span>' + done + ' of 4 done this week</span>';
+})();
+</script>
+</body>
+</html>
