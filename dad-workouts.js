@@ -42,7 +42,7 @@
       cab("fly", "🦅", "Cable Fly, High to Low", 3, 12, 15, "squeeze for a second"),
       cab("pushdown", "⬇️", "Cable Triceps Pushdown", 3, 12, 15),
       db("oh-ext", "🔱", "Overhead Triceps Extension", 3, ladder([40, 50], 10, 12), "dumbbell, both hands"),
-      bw("pushups", "🔥", "Push-Ups", 2, 12, 20, 3, "Finisher. Stop 2 reps before failure")
+      { id: "pushups", emoji: "🔥", name: "Push-Ups", detail: "Finisher, 45 seconds rest. Last set: as many as you can" + (k >= 5 ? " · feet up on the bench" : ""), type: "sets", sets: k >= 3 ? 4 : 3, reps: Math.min(40, 25 + 2 * k) }
     ]},
     { id: "B", title: "Back & Bis", moves: [
       warm,
