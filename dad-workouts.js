@@ -38,7 +38,7 @@
     { id: "A", title: "Chest & Tris", moves: [
       warm,
       bar("bench", "🏋️", "Barbell Bench Press", 4, dbl(155, 10, 8, 10, 205), "rest 90 seconds"),
-      db("db-press", "💪", "Dumbbell Bench Press", 3, ladder([50], 10, 12)),
+      cab("cable-press", "💪", "Standing Cable Chest Press", 3, 12, 15, "one foot forward, press straight out"),
       cab("fly", "🦅", "Cable Fly, High to Low", 3, 12, 15, "squeeze for a second"),
       cab("pushdown", "⬇️", "Cable Triceps Pushdown", 3, 12, 15),
       db("oh-ext", "🔱", "Overhead Triceps Extension", 3, ladder([40, 50], 10, 12), "dumbbell, both hands"),
