@@ -147,7 +147,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <footer>Made with <span class="hrt">♥</span> for Mama<br>Progress is saved on this phone.</footer>
 </div>
 
-<script src="/workouts.js"></script>
+<script src="/workouts.js?v=2"></script>
 <script>
 (function(){
   var WS = window.MAMA_WORKOUTS || [], START = window.MAMA_START || null, KEY = 'mamaWorkout.v2';
@@ -164,6 +164,13 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     if (old && old.d1 && old.d1.doneAt && WS[0]) { var od = iso(new Date(old.d1.doneAt)); if (!state.log[od]) state.log[od] = WS[0].id; localStorage.removeItem('mamaWorkout.v1'); }
   } catch (e) {}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  try { // one-time: count Dec 26's Workout C as finished (she skipped the glute bridges) so the next workout is up
+    if (!localStorage.getItem('mamaFix1226')) {
+      if (!state.log['2026-12-26']) state.log['2026-12-26'] = 'C';
+      if (state.ses && state.ses.w === 'C' && state.log[TODAY] !== 'C') state.ses = null;
+      localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem('mamaFix1226', '1');
+    }
+  } catch (e) {}
 
   function byId(id){ for (var i = 0; i < WS.length; i++) if (WS[i].id === id) return i; return -1; }
   // rotation: the workout after the last one she finished
