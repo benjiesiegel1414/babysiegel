@@ -153,7 +153,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <footer>Made with <span class="hrt">♥</span> for Dad<br>Progress is saved on this phone.</footer>
 </div>
 
-<script src="/dad-workouts.js"></script>
+<script src="/dad-workouts.js?v=3"></script>
 <script>
 (function(){
   var WS = window.DAD_WORKOUTS || [], START = window.DAD_START || null, KEY = 'dadWorkout.v1';
@@ -169,6 +169,8 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     var old = JSON.parse(localStorage.getItem('dadWorkout.v0') || 'null');
     if (old && old.d1 && old.d1.doneAt && WS[0]) { var od = iso(new Date(old.d1.doneAt)); if (!state.log[od]) state.log[od] = WS[0].id; localStorage.removeItem('dadWorkout.v0'); }
   } catch (e) {}
+  // He did Chest & Tris on Dec 26, 2026 before logging started, so the rotation starts on Back & Bis.
+  if (!Object.keys(state.log).length && WS[0]) state.log['2026-12-26'] = WS[0].id;
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   function byId(id){ for (var i = 0; i < WS.length; i++) if (WS[i].id === id) return i; return -1; }

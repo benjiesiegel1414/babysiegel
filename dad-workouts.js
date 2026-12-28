@@ -1,5 +1,6 @@
 /* Dad's Workout: 4 days a week, about 40 minutes each, upper-body focused with gentle lower-body work.
-   Equipment: dumbbells (15, 25, 30, 40, 50), barbell up to 225, cable crossover.
+   Equipment: dumbbells (15, 25, 30, 40, 50), barbell up to 225, cable crossover, lat pulldown machine, pull-up bar.
+   Back day starts from his own numbers (Dec 27, 2026): close-grip pulldown 5x12 at 180, shrugs 5x10 at 135, pull-ups 10 sets of 2, upright rows 3x12 at 65, dumbbell curls 4x8 with 30s.
    The plan gets slightly harder every week:
      - "double" moves add one rep per set each week, then add weight and drop back to the starting reps.
      - "ladder" moves do the same but step up to the next dumbbell size.
@@ -26,6 +27,21 @@
     var span = r1 - r0 + 1, extra = Math.floor(k / span), s2 = Math.min(maxSets, sets + extra);
     return { r: s2 === maxSets && extra > maxSets - sets ? r1 : r0 + (k % span), s: s2 };
   }
+  // Pull-ups: starts at 10 sets of 2 (his hard day). Each week two more sets become 3s, then it moves to 8 sets of 3 building to 4s, and so on.
+  function pullups(){
+    var per = 2, sets = 10, kk = k;
+    while (kk >= 6) { kk -= 6; per += 1; sets = Math.max(5, sets - 2); }
+    var up = Math.min(sets, kk * 2);
+    return { id: "pullups", emoji: "🆙", name: "Pull-Ups", detail: (up ? "First " + up + " sets: " + (per + 1) + " reps, the rest " + per : "Full hang to chin over the bar") + " · rest 45 to 60 seconds", type: "sets", sets: sets, reps: up >= sets ? per + 1 : per };
+  }
+  // Dumbbell curls: 30s for 4x8 building to 12, then a 5th set, then the 40s.
+  function curls(){
+    var o;
+    if (k < 5) o = { w: 30, s: 4, r: 8 + k };
+    else if (k < 9) o = { w: 30, s: 5, r: 9 + (k - 5) };
+    else o = { w: 40, s: 4, r: Math.min(10, 5 + (k - 9)) };
+    return { id: "db-curl", emoji: "💪", name: "Dumbbell Curls", detail: o.w + " lb in each hand · no swinging", type: "sets", sets: o.s, reps: o.r };
+  }
   var warm = { id: "warm", emoji: "🚶", name: "5-Minute Walk + Arm Circles", detail: "Easy pace, loosen the shoulders", type: "check" };
   function bar(id, emoji, name, sets, p, note){ return { id: id, emoji: emoji, name: name, detail: p.w + " lb" + (note ? " · " + note : ""), type: "sets", sets: sets, reps: p.r }; }
   function db(id, emoji, name, sets, p, note){ return { id: id, emoji: emoji, name: name, detail: p.w + " lb " + (note || "in each hand") + (p.top ? " · slow 3-second lowering" : ""), type: "sets", sets: sets, reps: p.r }; }
@@ -46,12 +62,11 @@
     ]},
     { id: "B", title: "Back & Bis", moves: [
       warm,
-      db("db-row", "🚣", "One-Arm Dumbbell Row", 4, ladder([50], 10, 14), "each side, hand on the bench"),
-      cab("pulldown", "🧗", "Kneeling Cable Pulldown", 4, 10, 12, "high pulley, elbows to ribs"),
-      cab("cable-row", "↔️", "Standing One-Arm Cable Row", 3, 12, 15, "each side, stand tall"),
-      cab("face-pull", "🎯", "Cable Face Pull", 3, 15, 18, "light, pull to your eyebrows"),
-      bar("bb-curl", "💪", "Barbell Curl", 3, dbl(65, 5, 10, 12, 105)),
-      db("hammer", "🔨", "Hammer Curls", 3, ladder([25, 30, 40], 10, 12))
+      pullups(),
+      bar("cg-pulldown", "🧗", "Close-Grip Lat Pulldown", 5, dbl(180, 5, 12, 14), "pulldown machine · rest 75 seconds"),
+      bar("shrugs", "🤷", "Barbell Shrugs", 5, dbl(135, 10, 10, 12, 225), "hold the top for a second"),
+      bar("upright-row", "⬆️", "Barbell Upright Row", 3, dbl(65, 5, 12, 14, 95), "bar plus " + ((dbl(65, 5, 12, 14, 95).w - 45) / 2) + " a side · pull to mid-chest"),
+      curls()
     ]},
     { id: "C", title: "Shoulders & Arms", moves: [
       warm,
