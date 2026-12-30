@@ -153,9 +153,10 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     <div class="key"><span><i class="g"></i>Worked out</span><span><i class="t"></i>Today</span></div>
   </section>
 
-  <footer>Made with <span class="hrt">♥</span> for Dad<br>Progress is saved on this phone.</footer>
+  <footer>Made with <span class="hrt">♥</span> for Dad<br><span id="syncMsg">Progress is saved on this phone.</span></footer>
 </div>
 
+<script src="/sync.js?v=1"></script>
 <script src="/dad-workouts.js?v=3"></script>
 <script>
 (function(){
@@ -174,7 +175,9 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   } catch (e) {}
   // He did Chest & Tris on Dec 26, 2026 before logging started, so the rotation starts on Back & Bis.
   if (!Object.keys(state.log).length && WS[0]) state.log['2026-12-26'] = WS[0].id;
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var sync = null;
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function save(){ if (sync) sync.touch(); persist(); }
 
   function byId(id){ for (var i = 0; i < WS.length; i++) if (WS[i].id === id) return i; return -1; }
   // rotation: the workout after the last one she finished
@@ -186,7 +189,6 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   }
   // a workout counts once at least half of it is tapped, so one missed tap never loses the day
   function half(w, m){ var t = 0, c = 0; w.moves.forEach(function(x){ var n = x.type === 'sets' ? x.sets : 1; t += n; c += Math.min(n, (m || {})[x.id] || 0); }); return c * 2 >= t; }
-  if (state.ses && state.ses.date <= TODAY && !state.log[state.ses.date] && byId(state.ses.w) >= 0 && half(WS[byId(state.ses.w)], state.ses.m)) { state.log[state.ses.date] = state.ses.w; save(); }
   // the workout that was up on a given day (the one after the last finished before it)
   function upOn(day){ var ds = Object.keys(state.log).filter(function(d){ return d < day; }).sort(), i = ds.length ? byId(state.log[ds[ds.length - 1]]) : -1; return WS[(i + 1) % WS.length].id; }
   try { // one-time: he worked out on Dec 28 but it wasn't recorded
@@ -198,10 +200,17 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   // left open overnight? start the new day fresh
   function newDay(){ if (!document.hidden && iso(new Date()) !== TODAY) location.reload(); }
   document.addEventListener('visibilitychange', newDay); window.addEventListener('focus', newDay); window.addEventListener('pageshow', newDay);
+  if (window.workoutSync) sync = workoutSync('dad', state, ['2026-12-26','2026-12-28'], persist, function(){ pick(); render(); });
   // checkmarks only last for the day: a new day starts fresh
-  if (state.ses && (state.ses.date !== TODAY || byId(state.ses.w) < 0)) state.ses = null;
-  var cur = state.ses ? byId(state.ses.w) : (state.log[TODAY] && byId(state.log[TODAY]) >= 0 ? byId(state.log[TODAY]) : nextUp());
-  var UP = nextUp();
+  var cur = 0, firstDay = START || TODAY;
+  function pick(){
+    var s = state.ses;
+    if (s && s.date <= TODAY && !state.log[s.date] && !(state.ts && s.date in state.ts) && byId(s.w) >= 0 && half(WS[byId(s.w)], s.m)) { state.log[s.date] = s.w; save(); }
+    if (s && (s.date !== TODAY || byId(s.w) < 0)) state.ses = null;
+    cur = state.ses ? byId(state.ses.w) : (state.log[TODAY] && byId(state.log[TODAY]) >= 0 ? byId(state.log[TODAY]) : nextUp());
+    firstDay = START || TODAY; Object.keys(state.log).forEach(function(d){ if (d < firstDay) firstDay = d; });
+  }
+  pick();
 
   function ses(){ var w = WS[cur]; if (!state.ses || state.ses.w !== w.id) state.ses = { w: w.id, date: TODAY, m: {} }; return state.ses; }
   function total(m){ return m.type === 'sets' ? m.sets : 1; }
@@ -282,13 +291,11 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
 
   // ----- monthly calendar -----
   var now = new Date(), vy = now.getFullYear(), vm = now.getMonth();
-  var firstDay = START || TODAY;
-  Object.keys(state.log).forEach(function(d){ if (d < firstDay) firstDay = d; });
   function askFix(key, name){ // tap a past day to correct it
     var el = $('fix'), on = !!state.log[key]; el.innerHTML = '';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'fixb';
     b.textContent = on ? 'Remove the workout on ' + name : 'I worked out on ' + name;
-    b.addEventListener('click', function(){ if (on) { delete state.log[key]; if (key === TODAY) state.ses = null; } else state.log[key] = upOn(key); save(); location.reload(); });
+    b.addEventListener('click', function(){ if (on) { delete state.log[key]; if (key === TODAY) state.ses = { w: WS[cur].id, date: TODAY, m: {} }; } else state.log[key] = upOn(key); save(); pick(); render(); });
     el.appendChild(b);
   }
   function renderCal(){
@@ -315,21 +322,21 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   $('calPrev').addEventListener('click', function(){ vm--; if (vm < 0) { vm = 11; vy--; } renderCal(); });
   $('calNext').addEventListener('click', function(){ vm++; if (vm > 11) { vm = 0; vy++; } renderCal(); });
 
-  function render(){ if (!WS.length) return; renderDays(); renderProgress(); renderMoves(); renderCal(); }
+  function render(){ if (!WS.length) return; renderDays(); renderProgress(); renderMoves(); renderCal(); if (window.dadWk) dadWk(); }
 
   var armed = false, rb = $('reset');
   rb.addEventListener('click', function(){
     if (!armed) { armed = true; rb.textContent = 'Tap again to clear ' + WS[cur].title; setTimeout(function(){ armed = false; rb.textContent = 'Start this workout over'; }, 4000); return; }
     armed = false; rb.textContent = 'Start this workout over';
     if (state.log[TODAY] === WS[cur].id) delete state.log[TODAY];
-    state.ses = null; save(); render();
+    state.ses = { w: WS[cur].id, date: TODAY, m: {} }; save(); render();
   });
 
   render();
 })();
 </script>
 <script>
-(function(){
+(window.dadWk = function(){
   var el = document.getElementById('wk'); if (!el) return;
   var wk = window.DAD_WEEK || 1, done = 0;
   try { var st = JSON.parse(localStorage.getItem('dadWorkout.v1') || 'null'), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
