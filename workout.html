@@ -59,6 +59,16 @@ p{line-height:1.6}
 .move h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.2;color:var(--ink)}
 .move .d{font-weight:700;font-size:14px;color:var(--soft);margin-top:2px}
 .move .rx{flex:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:var(--rose);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;white-space:nowrap}
+.how{display:flex;gap:12px;align-items:center;margin-top:14px;background:linear-gradient(160deg,#fff8fb,#fbf3ff);border:1.5px solid var(--line);border-radius:20px;padding:8px 14px 8px 6px}
+.how svg{flex:none;width:47%;max-width:200px;height:auto;display:block}
+.how ul{list-style:none;flex:1;min-width:0;display:grid;gap:7px}
+.how li{position:relative;padding-left:15px;font-weight:700;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.how li:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.up{display:inline-block;margin-top:6px;font-weight:800;font-size:12px;line-height:1.3;color:#1f7d55;background:var(--mint);border-radius:9px;padding:3px 9px}
+.wk{margin-top:12px;font-weight:700;font-size:13.5px;line-height:1.5;color:var(--soft)}
+.wk b{color:var(--rose)}
+.wk button{border:0;background:none;padding:6px 0;font:inherit;font-weight:800;color:var(--rose);text-decoration:underline;cursor:pointer}
+.care{font-weight:700;font-size:13.5px;line-height:1.55;color:var(--soft)}
 .sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .set{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--pink);background:#fff;color:var(--pink2);font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .set:active{transform:scale(.92)}
@@ -119,6 +129,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     <div class="lbl" id="dayLbl"></div>
     <div class="row"><div class="pct" id="pct">0%</div><div class="cnt" id="cnt"></div></div>
     <div class="bar"><i id="barFill"></i></div>
+    <div class="wk" id="wk"></div>
   </section>
 
   <div id="moves"></div>
@@ -127,6 +138,11 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     <div class="big">🎉</div>
     <div class="hand">Workout complete!</div>
     <p>Great job, Mama. Today is green on the calendar.</p>
+  </section>
+
+  <section class="card care">
+    <div class="lbl">Listen to your body</div>
+    <p style="margin-top:4px">You should finish each set feeling like you could do 2 or 3 more, and still be able to talk. Breathe out as you push. Stop and call the midwife for bleeding, leaking fluid, contractions, dizziness, chest pain or calf pain.</p>
   </section>
 
   <button type="button" class="reset" id="reset">Start this workout over</button>
@@ -147,7 +163,8 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   <footer>Made with <span class="hrt">♥</span> for Mama<br>Progress is saved on this phone.</footer>
 </div>
 
-<script src="/workouts.js?v=2"></script>
+<script src="/workouts.js?v=3"></script>
+<script src="/moves.js?v=1"></script>
 <script>
 (function(){
   var WS = window.MAMA_WORKOUTS || [], START = window.MAMA_START || null, KEY = 'mamaWorkout.v2';
@@ -208,21 +225,38 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     });
   }
 
+  var anims = {}; // keep each animation so a tap on a set doesn't restart it
+  function renderWeek(){
+    var el = $('wk'), wk = window.MAMA_WEEK;
+    el.innerHTML = '<b>Week ' + wk + '.</b> ' + (window.MAMA_EASY ? 'Using last week\u2019s numbers today.' : window.MAMA_HOLD ? 'Holding steady from here to the finish line.' : 'A few moves get a tiny bit harder every Monday.');
+    if (wk < 2) return;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = window.MAMA_EASY ? 'Go back to this week\u2019s numbers' : 'Tired today? Use last week\u2019s numbers';
+    b.addEventListener('click', function(){ try { if (window.MAMA_EASY) localStorage.removeItem('mamaEasy'); else localStorage.setItem('mamaEasy', window.MAMA_TODAY); } catch (e) {} location.reload(); });
+    el.appendChild(document.createElement('br')); el.appendChild(b);
+  }
+
   function renderMoves(){
     var w = WS[cur], el = $('moves'); el.innerHTML = '';
     w.moves.forEach(function(m, idx){
       var n = done(m), t = total(m);
       var card = document.createElement('section'); card.className = 'card move' + (n >= t ? ' done' : '');
       var top = document.createElement('div'); top.className = 'top';
-      var ic = document.createElement('div'); ic.className = 'ic'; ic.textContent = n >= t ? '✅' : m.emoji; ic.setAttribute('aria-hidden', 'true');
+      var ic = document.createElement('div'); ic.className = 'ic'; ic.textContent = n >= t ? '✅' : m.type === 'check' ? '🚶‍♀️' : '💪'; ic.setAttribute('aria-hidden', 'true');
       var txt = document.createElement('div'); txt.className = 'txt';
       var num = document.createElement('div'); num.className = 'n'; num.textContent = idx === 0 && m.type === 'check' ? 'Warm-up' : 'Movement ' + idx;
       var h = document.createElement('h3'); h.textContent = m.name;
       var det = document.createElement('div'); det.className = 'd'; det.textContent = m.detail;
       txt.appendChild(num); txt.appendChild(h); txt.appendChild(det);
+      if (m.was) { var up = document.createElement('div'); up.className = 'up'; up.textContent = '↑ Up from ' + m.was; txt.appendChild(up); }
       top.appendChild(ic); top.appendChild(txt);
       if (m.type === 'sets') { var rx = document.createElement('div'); rx.className = 'rx'; rx.textContent = m.sets + ' × ' + m.reps; top.appendChild(rx); }
       card.appendChild(top);
+      var fig = anims[m.id] || (anims[m.id] = window.moveAnim ? window.moveAnim(m.anim, m.name) : null);
+      if (fig || m.cues) {
+        var how = document.createElement('div'); how.className = 'how'; if (fig) how.appendChild(fig);
+        var ul = document.createElement('ul'); (m.cues || []).forEach(function(q){ var li = document.createElement('li'); li.textContent = q; ul.appendChild(li); });
+        how.appendChild(ul); card.appendChild(how);
+      }
       if (m.type === 'sets') {
         var row = document.createElement('div'); row.className = 'sets';
         for (var s = 1; s <= m.sets; s++) (function(s){
@@ -298,7 +332,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     state.ses = null; save(); render();
   });
 
-  render();
+  renderWeek(); render();
 })();
 </script>
 </body>
