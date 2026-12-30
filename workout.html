@@ -202,7 +202,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
   }
   // a workout counts once at least half of it is tapped, so one missed tap never loses the day
   function half(w, m){ var t = 0, c = 0; w.moves.forEach(function(x){ var n = x.type === 'sets' ? x.sets : 1; t += n; c += Math.min(n, (m || {})[x.id] || 0); }); return c * 2 >= t; }
-  if (state.ses && state.ses.date < TODAY && !state.log[state.ses.date] && byId(state.ses.w) >= 0 && half(WS[byId(state.ses.w)], state.ses.m)) { state.log[state.ses.date] = state.ses.w; save(); }
+  if (state.ses && state.ses.date <= TODAY && !state.log[state.ses.date] && byId(state.ses.w) >= 0 && half(WS[byId(state.ses.w)], state.ses.m)) { state.log[state.ses.date] = state.ses.w; save(); }
   // the workout that was up on a given day (the one after the last finished before it)
   function upOn(day){ var ds = Object.keys(state.log).filter(function(d){ return d < day; }).sort(), i = ds.length ? byId(state.log[ds[ds.length - 1]]) : -1; return WS[(i + 1) % WS.length].id; }
   // left open overnight? start the new day fresh
@@ -315,7 +315,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
     var el = $('fix'), on = !!state.log[key]; el.innerHTML = '';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'fixb';
     b.textContent = on ? 'Remove the workout on ' + name : 'I worked out on ' + name;
-    b.addEventListener('click', function(){ if (on) delete state.log[key]; else state.log[key] = upOn(key); save(); location.reload(); });
+    b.addEventListener('click', function(){ if (on) { delete state.log[key]; if (key === TODAY) state.ses = null; } else state.log[key] = upOn(key); save(); location.reload(); });
     el.appendChild(b);
   }
   function renderCal(){
@@ -331,7 +331,7 @@ footer{text-align:center;color:var(--soft);font-size:12px;margin-top:22px;line-h
       if (state.log[key]) { cls += ' g'; did++; lab += ', worked out'; var w = WS[byId(state.log[key])]; if (w) { var t = document.createElement('small'); t.textContent = w.id; c.appendChild(t); lab += ', ' + w.title; } }
       else if (key >= firstDay && key < TODAY) { cls += ' r'; miss++; lab += ', missed'; }
       if (key === TODAY) { cls += ' t'; lab += ', today'; }
-      if (key < TODAY && key >= firstDay) (function(key, name){ c.style.cursor = 'pointer'; c.addEventListener('click', function(){ askFix(key, name); }); })(key, MONTHS[vm] + ' ' + d);
+      if (key <= TODAY && key >= firstDay) (function(key, name){ c.style.cursor = 'pointer'; c.addEventListener('click', function(){ askFix(key, name); }); })(key, MONTHS[vm] + ' ' + d);
       c.className = cls; c.setAttribute('aria-label', lab);
       grid.appendChild(c);
     }
